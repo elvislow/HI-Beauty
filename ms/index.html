@@ -376,7 +376,7 @@ footer li{white-space:nowrap}
     <p class="h1 big"><em>Santai</em> dan cantik di Batu Pahat.</p>
     <p class="lead fade" style="transition-delay:.45s">Salun kecantikan tiga tingkat untuk wanita, dengan temujanji.</p>
     <div class="acts fade" style="transition-delay:.6s">
-      <a class="btn btn-ink mag" href="#book">Tempah di WhatsApp</a>
+      <a class="btn btn-ink mag" href="https://wa.me/60176866596?text=Hai%20HI%20Beauty%2C%20boleh%20cadangkan%20rawatan%20yang%20sesuai%20untuk%20saya%20dan%20beritahu%20waktu%20tempahan%20yang%20masih%20tersedia%3F" target="_blank" rel="noopener">Tempah di WhatsApp</a>
       <a class="btn btn-line mag" href="#menu">Lihat rawatan</a>
     </div>
     <p class="openrow fade" style="transition-delay:.75s"><span class="opennow" id="open"><i></i><span id="openTxt"></span></span></p>
@@ -437,7 +437,7 @@ footer li{white-space:nowrap}
       <div class="tcol" data-k="body"><h3 class="h3">Badan &amp; spa<small></small></h3><div id="tl-body"></div></div>
     </div>
     <p class="small note">Tanya harga di WhatsApp.</p>
-    <nav class="svlinks" aria-label="Rawatan"><a href="/ms/facial/">Rawatan muka</a><a href="/ms/spa/">Spa wanita</a><a href="/ms/skin-analysis/">Analisis kulit percuma</a></nav>
+    <nav class="svlinks" aria-label="Rawatan"><a href="/ms/facial/">Rawatan muka</a><a href="/ms/spa/">Spa wanita</a><a href="/ms/skin-analysis/">Analisis kulit percuma</a><a href="#book">Pilih rawatan dan tarikh →</a></nav>
   </div>
 </section>
 
@@ -481,7 +481,7 @@ footer li{white-space:nowrap}
       <div class="rv">
         <span class="eyebrow">Tempah</span>
         <h2 class="h2">Tempah masa santai.</h2>
-        <p class="lead">Isi tiga perkara, kemudian tempah di WhatsApp.</p>
+        <p class="lead">Jika sudah ada pilihan rawatan atau tarikh, anda boleh mengisinya di sini sebelum membuat tempahan melalui WhatsApp.</p>
         <form id="f">
           <label>Nama anda<input id="nm" autocomplete="given-name" placeholder="cth. Aisyah"></label>
           <label>Rawatan<select id="tr"></select></label>
@@ -516,7 +516,7 @@ footer li{white-space:nowrap}
   </div>
 </footer>
 
-<a class="mbar" id="mbar" href="#book">Tempah di WhatsApp</a>
+<a class="mbar" id="mbar" href="https://wa.me/60176866596?text=Hai%20HI%20Beauty%2C%20boleh%20cadangkan%20rawatan%20yang%20sesuai%20untuk%20saya%20dan%20beritahu%20waktu%20tempahan%20yang%20masih%20tersedia%3F" target="_blank" rel="noopener">Tempah di WhatsApp</a>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
@@ -615,7 +615,6 @@ $('#f').addEventListener('submit',e=>e.preventDefault());
 const count=el=>{const to=+el.dataset.count,dec=+(el.dataset.dec||0),t0=performance.now(),d=1600;if(RM){el.textContent=to.toFixed(dec);return}const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);e.target.querySelectorAll(':scope > .wipe').forEach(w=>w.classList.add('in'));io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv').forEach(el=>io.observe(el));$$('.wipe').forEach(el=>io.observe(el.parentElement));
-let bookIn=false;new IntersectionObserver(es=>es.forEach(e=>bookIn=e.isIntersecting),{threshold:.05}).observe($('#book'));
 /* ---- magnetic buttons */
 if(FINE&&!RM)$$('.mag').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('mouseleave',()=>{b.style.transition='transform .6s cubic-bezier(.22,.61,.36,1),background .4s,color .4s,border-color .4s';b.style.transform='';setTimeout(()=>b.style.transition='',600)})});
 /* ---- open-now (Malaysia time, daily 9am-7pm) */
@@ -641,12 +640,18 @@ const blend=()=>{const mid=innerHeight*.55;let a=COL.cream,b=COL.cream,t=0;
 const prog=$('#prog');
 /* ---- scroll engine */
 const arch=$('#arch'),xp=$('#xp'),hd=$('#hd'),mbar=$('#mbar'),par=$$('[data-speed]');
+let bookIn=false;
+const updateMobileBooking=()=>mbar.classList.toggle('show',scrollY>innerHeight*1.1&&!bookIn);
+new IntersectionObserver(([entry])=>{
+  bookIn=entry.isIntersecting;
+  updateMobileBooking();
+},{threshold:.05}).observe($('#book'));
 let lastY=0;
 const frame=()=>{
   const y=scrollY,vh=innerHeight;
   hd.classList.toggle('solid',y>40);
   hd.classList.toggle('away',y>lastY&&y>vh*1.2);lastY=y;
-  mbar.classList.toggle('show',y>vh*1.1&&!bookIn);
+  updateMobileBooking();
   blend();
   prog.style.transform=`scaleX(${Math.min(1,y/Math.max(1,document.documentElement.scrollHeight-vh)).toFixed(4)})`;
   if(!RM){

@@ -313,6 +313,8 @@ footer li{white-space:nowrap}
 .svh h1{font:var(--wd) clamp(2rem,1.2rem + 3vw,3.6rem)/1.25 var(--display);letter-spacing:var(--trk);margin:14px 0 20px;text-wrap:balance}
 .svh .lead{max-width:34em}
 .svh .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.svh .booking-details{margin:18px 0 0}
+.svh .booking-details + .acts{margin-top:16px}
 .archimg{margin:0}.archimg img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 18px 18px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.5vw,32px);margin:36px 0 0;padding:0;counter-reset:s}
 .steps li{list-style:none;border-top:1px solid var(--gline);padding-top:18px}
