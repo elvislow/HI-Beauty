@@ -170,7 +170,7 @@ header.top.away{transform:translateY(-100%)}
 .certs a{flex:none;width:168px;scroll-snap-align:start;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);transition:transform .4s var(--ease),box-shadow .4s}
 .certs a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,37,34,.08)}
 .certs img{display:block;width:100%;height:auto}
-@media(max-width:860px){.cred{grid-template-columns:1fr}.credimg{max-width:300px}.creds li{grid-template-columns:76px minmax(0,1fr);gap:12px}.certs a{width:140px}}
+@media(max-width:860px){.cred{grid-template-columns:1fr}.credimg{width:100%;max-width:300px;justify-self:center}.creds li{grid-template-columns:76px minmax(0,1fr);gap:12px}.certs a{width:140px}}
 .svlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.svlinks a{border:1px solid var(--gline);border-radius:999px;padding:9px 18px;font:400 14px var(--label);color:var(--ink);text-decoration:none;transition:background .3s}.svlinks a:hover{background:var(--blush)}
 .stmt .w{opacity:.16;transition:opacity .25s linear}
 .stmt .w.on{opacity:1}
@@ -290,8 +290,8 @@ input,select{width:100%;height:50px;border:0;border-bottom:1px solid var(--gline
 select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B08A4E' stroke-width='1.4'/%3E%3C/svg%3E") right 4px center no-repeat}
 input:focus,select:focus{outline:none;border-color:var(--ink)}
 form .btn{justify-self:start;margin-top:6px}
-.where figure{margin:0 0 26px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative}
-.where figure img{width:100%;height:112%;object-fit:cover;object-position:72% 88%;filter:var(--grade)}
+.where figure{margin:0 0 26px;border-radius:16px;overflow:hidden;position:relative}
+.where figure img{width:100%;height:auto}
 .where .addr{font:500 var(--t-body)/1.7 var(--text);color:var(--ink);margin:0 0 6px}
 .where p{margin:0 0 6px}
 .where .acts{margin-top:22px}
@@ -485,7 +485,7 @@ footer li{white-space:nowrap}
         </form>
       </div>
       <div class="where rv">
-        <figure class="wipe sheen"><img src="../img/hi-beauty-batu-pahat-shopfront-no43.webp" alt="Kedai HI Beauty Lounge dengan gerbang dan logo HB emas" loading="lazy" width="1360" height="765" data-speed=".08"></figure>
+        <figure class="wipe sheen"><img src="/img/hi-beauty-batu-pahat-studio.jpg" alt="Bahagian luar, ruang rehat dan bilik rawatan HI Beauty Lounge di Batu Pahat" loading="lazy" width="1121" height="1403"></figure>
         <span class="eyebrow">Cari kami</span>
         <p class="addr">43, Jalan Sinar Berlian, Taman Sinar Berlian, 83000 Batu Pahat, Johor</p>
         <p class="small" style="font-size:15px">Cari gerbang dan logo HB emas.</p>
