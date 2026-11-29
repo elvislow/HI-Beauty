@@ -343,3 +343,11 @@ footer li{white-space:nowrap}
 .svcert{display:flex;gap:24px;align-items:center;margin-top:30px}.svcert a{flex:none;width:220px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.svcert img{display:block;width:100%;height:auto}
 @media(max-width:860px){.svh .wrap{grid-template-columns:1fr}.archimg{max-width:320px}.steps{grid-template-columns:1fr 1fr}.svlist{grid-template-columns:1fr}.why,.svq{grid-template-columns:1fr}.svcert{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+@media (max-width: 380px) {
+  .bar { gap: 8px; }
+  .logo { flex-shrink: 0; gap: 7px; }
+  .logo img { width: 28px; height: 28px; }
+  .logo span { font-size: 10px; letter-spacing: .1em; }
+  .langs a { padding-inline: 5px; }
+}
