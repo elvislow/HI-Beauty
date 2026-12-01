@@ -189,7 +189,7 @@ header.top.away{transform:translateY(-100%)}
 .finder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
 .finder .lead{margin-top:18px}
 .chips{position:relative;height:var(--chips-height,420px);margin-top:26px}
-.chips .chipb{position:absolute;left:var(--x);top:var(--y);transform:var(--chip-transform,translate(-50%,-50%));opacity:var(--chip-opacity,1);min-height:52px;padding:0 24px;font-size:16px;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(42,37,34,.35);will-change:transform;touch-action:manipulation}
+.chips .chipb{position:absolute;left:var(--x,50%);top:var(--y,50%);transform:var(--chip-transform,translate(-50%,-50%));opacity:var(--chip-opacity,1);min-height:52px;padding:0 24px;font-size:16px;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(42,37,34,.35);will-change:transform;touch-action:manipulation}
 .chips .chipb:nth-child(4n+1){background:var(--paper)}.chips .chipb:nth-child(4n+2){background:#EFE3CB}.chips .chipb:nth-child(4n+3){background:var(--sage)}.chips .chipb:nth-child(4n){background:var(--blush2)}
 .chips .chipb[aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .js .chips:not(.live) .chipb{opacity:0}
@@ -586,7 +586,7 @@ const layout=()=>{if(!quizWide.matches)return;const W=chips.clientWidth,G=22,ws=
   rows.forEach((r,ri)=>{const T=r.reduce((a,i)=>a+ws[i],0)+G*(r.length-1);const shift=(ri%2?1:-1)*Math.min(22,(W-T)/2);let x=Math.max(0,Math.min(W-T,(W-T)/2+shift));
     r.forEach(i=>{pills[i].style.setProperty('--x',(x+ws[i]/2)+'px');pills[i].style.setProperty('--y',(ri*RH+RH/2+JIT[i%14])+'px');x+=ws[i]+G})});
   chips.style.setProperty('--chips-height',(rows.length*RH+10)+'px')};
-layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);
+layout();new ResizeObserver(layout).observe(chips);document.fonts&&document.fonts.ready.then(layout);
 const paint=s=>{
   s.el.style.setProperty('--chip-transform',`translate(-50%,-50%) translate(${s.dx.toFixed(2)}px,${(s.y+s.dy).toFixed(2)}px) rotate(${(s.rot+s.r).toFixed(2)}deg)`);
   s.el.style.setProperty('--chip-opacity',s.o);
