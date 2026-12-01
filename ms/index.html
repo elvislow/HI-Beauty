@@ -188,13 +188,11 @@ header.top.away{transform:translateY(-100%)}
 /* finder */
 .finder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
 .finder .lead{margin-top:18px}
-.chips{position:relative;height:420px;margin-top:26px}
-.chips .chipb{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);min-height:52px;padding:0 24px;font-size:16px;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(42,37,34,.35);will-change:transform;touch-action:manipulation}
+.chips{position:relative;height:var(--chips-height,420px);margin-top:26px}
+.chips .chipb{position:absolute;left:var(--x,50%);top:var(--y,50%);transform:var(--chip-transform,translate(-50%,-50%));opacity:var(--chip-opacity,1);min-height:52px;padding:0 24px;font-size:16px;white-space:nowrap;box-shadow:0 10px 22px -14px rgba(42,37,34,.35);will-change:transform;touch-action:manipulation}
 .chips .chipb:nth-child(4n+1){background:var(--paper)}.chips .chipb:nth-child(4n+2){background:#EFE3CB}.chips .chipb:nth-child(4n+3){background:var(--sage)}.chips .chipb:nth-child(4n){background:var(--blush2)}
 .chips .chipb[aria-pressed=true]{background:var(--ink);color:var(--cream)}
 .js .chips:not(.live) .chipb{opacity:0}
-@media(max-width:900px){.chips{max-width:560px}}
-@media(max-width:420px){.chips .chipb{min-height:46px;padding:0 18px;font-size:15px}}
 .chipb{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font:400 15px var(--label);color:var(--ink);cursor:pointer;transition:background .35s var(--ease),color .35s,border-color .35s}
 .chipb:hover{border-color:var(--ink)}
 .chips .chipb:hover{border-color:var(--ink);z-index:2}
@@ -205,7 +203,20 @@ header.top.away{transform:translateY(-100%)}
 .rec p{margin:16px 0 28px}
 .rec .swap{transition:opacity .45s var(--ease),transform .45s var(--ease)}
 .rec.out .swap{opacity:0;transform:translateY(8px)}
-@media(max-width:900px){.finder{grid-template-columns:1fr}.rec{min-height:0}}
+@media (max-width:900px){
+  .finder{grid-template-columns:minmax(0,1fr);gap:20px}
+  .finder .lead{margin-top:12px;line-height:1.65}
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;height:auto;margin-top:18px}
+  .chips .chipb{position:static;transform:none;opacity:1;min-width:0;min-height:44px;padding:8px 10px;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;box-shadow:none;will-change:auto}
+  .js .chips:not(.live) .chipb{opacity:1}
+  .rec{min-height:0;padding:clamp(18px,4vw,30px)}
+  .js .rec.rv{opacity:1;transform:none;transition:none}
+  .rec .q{margin-bottom:14px;padding-bottom:14px;line-height:1.65}
+  .rec p{margin:12px 0 18px;line-height:1.65}
+  .rec .btn{width:100%;min-width:0;min-height:48px;padding:8px 14px;text-align:center;white-space:normal}
+  .rec .swap{transition:none}
+}
+@media (max-width:560px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* true focus */
 .tf{position:relative;display:flex;flex-wrap:wrap;gap:.35em 1.1em;margin:0 0 clamp(36px,4vw,52px);padding:10px 12px;font:var(--wd) clamp(1.5rem,1rem + 1.8vw,2.4rem)/1.2 var(--display);letter-spacing:var(--trk)}
 .tfw{position:relative;z-index:1;background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:var(--ink);cursor:pointer;filter:blur(3px);opacity:.42;transition:filter .6s ease,opacity .6s ease}
@@ -407,7 +418,7 @@ footer li{white-space:nowrap}
   </div>
 </section>
 
-<section data-bg="blush" class="sec blush">
+<section data-bg="blush" class="sec blush" id="skin-quiz">
   <div class="wrap finder">
     <div class="rv">
       <span class="eyebrow">Semakan kulit</span>
@@ -436,7 +447,7 @@ footer li{white-space:nowrap}
       <div class="tcol" data-k="body"><h3 class="h3">Badan &amp; spa<small></small></h3><div id="tl-body"></div></div>
     </div>
     <p class="small note">Tanya harga di WhatsApp.</p>
-    <nav class="svlinks" aria-label="Rawatan"><a href="/ms/facial/">Rawatan muka</a><a href="/ms/spa/">Spa wanita</a><a href="/ms/skin-analysis/">Analisis kulit percuma</a><a href="/ms/hair-removal/">Buang bulu ketiak</a><a href="#book">Pilih rawatan dan tarikh →</a></nav>
+    <nav class="svlinks" aria-label="Rawatan"><a href="/ms/facial/">Rawatan muka<span aria-hidden="true"> →</span></a><a href="/ms/spa/">Spa wanita<span aria-hidden="true"> →</span></a><a href="/ms/skin-analysis/">Analisis kulit percuma<span aria-hidden="true"> →</span></a><a href="/ms/hair-removal/">Buang bulu ketiak<span aria-hidden="true"> →</span></a><a href="#book">Pilih rawatan dan tarikh<span aria-hidden="true"> →</span></a></nav>
   </div>
 </section>
 
@@ -551,22 +562,36 @@ st.innerHTML=parts.map(t=>/^\s+$/.test(t)?t:`<span class="w">${t}</span>`).join(
 const words=$$('#stmt .w');
 /* ---- finder */
 const chips=$('#chips'),rec=$('#rec');
+const quizWide=matchMedia('(width > 900px)');
+let quizResultTimer;
 chips.innerHTML=D.scenes.map((s,i)=>`<button class="chipb" aria-pressed="${i?'false':'true'}" data-i="${i}">${s[2]}</button>`).join('');
 const fill=i=>{const s=D.scenes[i],t=all.find(x=>x[0]===s[1]);$('#rq').textContent='“'+s[0]+'”';$('#rt').textContent=t[0];$('#re').textContent=t[1];$('#rs').textContent=t[2];$('#ra').href=WA+encodeURIComponent(D.askMsg+t[0])};
 fill(0);
-chips.addEventListener('click',e=>{const b=e.target.closest('.chipb');if(!b||b.getAttribute('aria-pressed')==='true')return;$$('.chipb').forEach(x=>x.setAttribute('aria-pressed',x===b));rec.classList.add('out');setTimeout(()=>{fill(+b.dataset.i);rec.classList.remove('out')},RM?0:420)});
+chips.addEventListener('click',e=>{
+  const button=e.target.closest('.chipb');
+  if(!button||button.getAttribute('aria-pressed')==='true')return;
+  chips.querySelectorAll('.chipb').forEach(option=>option.setAttribute('aria-pressed',option===button));
+  clearTimeout(quizResultTimer);
+  const updateResult=()=>{fill(+button.dataset.i);rec.classList.remove('out')};
+  if(RM||!quizWide.matches){updateResult();return}
+  rec.classList.add('out');
+  quizResultTimer=setTimeout(updateResult,420);
+});
 /* ---- parallax pills: drop in with a spring, drift with the cursor */
 {
 const ROT=[-4,3,-2,4,2,-4,2,-3,4,-2,3,-4,-2,3],MUL=[1,.7,1.3,.9,1.1,.8,1.2,1,.9,1.2,.8,1.1,1,.9],JIT=[-6,4,-2,7,-5,3,6,-4,2,-7,5,-3,4,-6];
 const pills=$$('.chips .chipb'),zone=$('.finder');
 const S=pills.map((el,i)=>({el,rot:ROT[i%14],m:MUL[i%14],y:0,vy:0,r:0,vr:0,o:1,dx:0,vdx:0,dy:0,vdy:0,tx:0,ty:0,t0:0}));
-const layout=()=>{const W=chips.clientWidth,G=22,ws=pills.map(p=>p.offsetWidth),H=pills[0].offsetHeight,RH=H+22;const rows=[];let cur=[],cw=0;
+const layout=()=>{if(!quizWide.matches)return;const W=chips.clientWidth,G=22,ws=pills.map(p=>p.offsetWidth),H=pills[0].offsetHeight,RH=H+22;const rows=[];let cur=[],cw=0;
   ws.forEach((w,i)=>{if(cur.length&&cw+G+w>W-24){rows.push(cur);cur=[];cw=0}cw+=(cur.length?G:0)+w;cur.push(i)});if(cur.length)rows.push(cur);
   rows.forEach((r,ri)=>{const T=r.reduce((a,i)=>a+ws[i],0)+G*(r.length-1);const shift=(ri%2?1:-1)*Math.min(22,(W-T)/2);let x=Math.max(0,Math.min(W-T,(W-T)/2+shift));
     r.forEach(i=>{pills[i].style.setProperty('--x',(x+ws[i]/2)+'px');pills[i].style.setProperty('--y',(ri*RH+RH/2+JIT[i%14])+'px');x+=ws[i]+G})});
-  chips.style.height=(rows.length*RH+10)+'px'};
-layout();addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);
-const paint=s=>{s.el.style.transform=`translate(-50%,-50%) translate(${s.dx.toFixed(2)}px,${(s.y+s.dy).toFixed(2)}px) rotate(${(s.rot+s.r).toFixed(2)}deg)`;s.el.style.opacity=s.o};
+  chips.style.setProperty('--chips-height',(rows.length*RH+10)+'px')};
+layout();new ResizeObserver(layout).observe(chips);document.fonts&&document.fonts.ready.then(layout);
+const paint=s=>{
+  s.el.style.setProperty('--chip-transform',`translate(-50%,-50%) translate(${s.dx.toFixed(2)}px,${(s.y+s.dy).toFixed(2)}px) rotate(${(s.rot+s.r).toFixed(2)}deg)`);
+  s.el.style.setProperty('--chip-opacity',s.o);
+};
 S.forEach(paint);
 if(RM){chips.classList.add('live')}else{
 let run=false,started=false;
@@ -579,9 +604,15 @@ const step=now=>{let busy=false;
     if(now<s.t0||Math.abs(s.y)+Math.abs(s.vy)+Math.abs(s.r)+Math.abs(s.vr)+Math.abs(s.tx-s.dx)+Math.abs(s.vdx)+Math.abs(s.ty-s.dy)+Math.abs(s.vdy)>.05||s.o<1)busy=true});
   if(busy)requestAnimationFrame(step);else run=false};
 const kick=()=>{if(!run){run=true;requestAnimationFrame(step)}};
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;o.disconnect();const now=performance.now();
-  S.forEach((s,i)=>{s.t0=now+i*80;s.y=-115;s.o=0;s.r=Math.random()<.5?(Math.random()<.5?-18:18):0;paint(s)});chips.classList.add('live');kick()}}),{threshold:.3}).observe(chips);
-if(FINE)zone.addEventListener('pointermove',e=>{const r=zone.getBoundingClientRect(),nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2)),ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));S.forEach(s=>{s.tx=nx*24*s.m;s.ty=ny*14*s.m});kick()});
+const observePills=new IntersectionObserver((es,o)=>es.forEach(e=>{if(quizWide.matches&&e.isIntersecting&&!started){started=true;o.disconnect();const now=performance.now();
+  S.forEach((s,i)=>{s.t0=now+i*80;s.y=-115;s.o=0;s.r=Math.random()<.5?(Math.random()<.5?-18:18):0;paint(s)});chips.classList.add('live');kick()}}),{threshold:.3});
+const syncPillObserver=()=>{
+  if(quizWide.matches&&!started)observePills.observe(chips);
+  else observePills.disconnect();
+};
+syncPillObserver();
+quizWide.addEventListener('change',syncPillObserver);
+if(FINE)zone.addEventListener('pointermove',e=>{if(!quizWide.matches)return;const r=zone.getBoundingClientRect(),nx=Math.max(-1,Math.min(1,((e.clientX-r.left)/r.width-.5)*2)),ny=Math.max(-1,Math.min(1,((e.clientY-r.top)/r.height-.5)*2));S.forEach(s=>{s.tx=nx*24*s.m;s.ty=ny*14*s.m});kick()});
 if(FINE)zone.addEventListener('pointerleave',()=>{S.forEach(s=>{s.tx=0;s.ty=0});kick()});
 }
 }
@@ -648,12 +679,17 @@ const blend=()=>{const mid=innerHeight*.55;let a=COL.cream,b=COL.cream,t=0;
 const prog=$('#prog');
 /* ---- scroll engine */
 const arch=$('#arch'),xp=$('#xp'),hd=$('#hd'),mbar=$('#mbar'),par=$$('[data-speed]');
-let bookIn=false;
-const updateMobileBooking=()=>mbar.classList.toggle('show',scrollY>innerHeight*1.1&&!bookIn);
-new IntersectionObserver(([entry])=>{
-  bookIn=entry.isIntersecting;
+const bookingSectionsInView=new Set();
+const updateMobileBooking=()=>mbar.classList.toggle('show',scrollY>innerHeight*1.1&&bookingSectionsInView.size===0);
+const bookingObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting)bookingSectionsInView.add(entry.target);
+    else bookingSectionsInView.delete(entry.target);
+  }
   updateMobileBooking();
-},{threshold:.05}).observe($('#book'));
+},{threshold:.05});
+bookingObserver.observe($('#book'));
+bookingObserver.observe($('#skin-quiz'));
 let lastY=0;
 const frame=()=>{
   const y=scrollY,vh=innerHeight;
